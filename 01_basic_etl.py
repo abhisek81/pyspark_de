@@ -125,11 +125,19 @@ daily_revenue_df = (
 #    triggers the whole plan to execute across the cluster)
 #    Parquet = columnar, compressed, keeps the schema. Standard for curated data.
 # ------------------------------------------------------------------
+#(
+#    daily_revenue_df
+#    .write                                              # DataFrameWriter: configures how to write
+#    .mode("overwrite")                                  # replace existing output
+#    .parquet("s3://my-bucket/curated/daily_revenue/")   # output is a FOLDER of part-*.parquet files
+#)
+
 (
     daily_revenue_df
-    .write                                              # DataFrameWriter: configures how to write
-    .mode("overwrite")                                  # replace existing output
-    .parquet("s3://my-bucket/curated/daily_revenue/")   # output is a FOLDER of part-*.parquet files
+    .write
+    .format("parquet")
+    .mode("overwrite")
+    .save("s3://my-bucket/curated/daily_revenue/")
 )
 
 # ------------------------------------------------------------------
