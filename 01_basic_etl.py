@@ -69,12 +69,21 @@ spark = (
 #    Nothing is processed yet: Spark only records WHAT to do (lazy evaluation).
 #    (inferSchema is the exception: it scans the files once to guess types.)
 # ------------------------------------------------------------------
+#orders_df = (
+#    spark.read                         # DataFrameReader: configures how to read
+#    .option("header", True)            # first line contains column names
+#    .option("inferSchema", True)       # let Spark guess data types (demo only, see 02)
+#    .csv("s3://my-bucket/raw/orders/") # reads every CSV file in this folder
+#)
+
 orders_df = (
-    spark.read                         # DataFrameReader: configures how to read
-    .option("header", True)            # first line contains column names
-    .option("inferSchema", True)       # let Spark guess data types (demo only, see 02)
-    .csv("s3://my-bucket/raw/orders/") # reads every CSV file in this folder
+    spark.read
+    .format("csv")
+    .option("header", True)
+    .option("inferSchema", True)
+    .load("s3://my-bucket/raw/orders/")
 )
+
 # Resulting columns: order_id INT, customer_id STRING, status STRING,
 #                    order_ts TIMESTAMP, amount DOUBLE
 
