@@ -76,6 +76,13 @@ spark = (
 #    .csv("s3://my-bucket/raw/orders/") # reads every CSV file in this folder
 #)
 
+#orders_df = spark.read.load(
+#    "s3://my-bucket/raw/orders/",
+#    format="csv",
+#    header=True,
+#    inferSchema=True,
+#)
+
 orders_df = (
     spark.read
     .format("csv")
