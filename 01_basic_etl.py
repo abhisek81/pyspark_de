@@ -132,6 +132,12 @@ daily_revenue_df = (
 #    .parquet("s3://my-bucket/curated/daily_revenue/")   # output is a FOLDER of part-*.parquet files
 #)
 
+#daily_revenue_df.write.save(
+#    "s3://my-bucket/curated/daily_revenue/",
+#    format="parquet",
+#    mode="overwrite",
+#)
+
 (
     daily_revenue_df
     .write
